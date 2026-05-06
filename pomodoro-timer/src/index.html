@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; media-src 'self';">
+  <title>番茄钟</title>
+  <link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- 番茄 SVG 装饰 -->
+    <div class="tomato-container">
+      <svg class="tomato-svg" viewBox="0 0 100 120" width="80" height="96">
+        <!-- 茎 -->
+        <path d="M50 10 Q50 25 50 35" stroke="#4a7c3f" stroke-width="4" fill="none"/>
+        <ellipse cx="50" cy="10" rx="6" ry="4" fill="#5a9c4f"/>
+        <ellipse cx="44" cy="14" rx="5" ry="3" fill="#5a9c4f" transform="rotate(-20 44 14)"/>
+        <ellipse cx="56" cy="14" rx="5" ry="3" fill="#5a9c4f" transform="rotate(20 56 14)"/>
+        <!-- 番茄主体 -->
+        <defs>
+          <radialGradient id="tomatoGrad" cx="40%" cy="35%">
+            <stop offset="0%" stop-color="#ff6b6b"/>
+            <stop offset="60%" stop-color="#e74c3c"/>
+            <stop offset="100%" stop-color="#c0392b"/>
+          </radialGradient>
+        </defs>
+        <ellipse cx="50" cy="65" rx="42" ry="38" fill="url(#tomatoGrad)"/>
+        <!-- 高光 -->
+        <ellipse cx="35" cy="50" rx="10" ry="7" fill="rgba(255,255,255,0.2)" transform="rotate(-15 35 50)"/>
+      </svg>
+    </div>
+
+    <!-- 阶段标签 -->
+    <div class="phase-label" id="phaseLabel">专注中</div>
+
+    <!-- 计时显示 -->
+    <div class="timer-display" id="timerDisplay">25:00</div>
+
+    <!-- 进度环 -->
+    <div class="progress-ring-container">
+      <svg class="progress-ring" viewBox="0 0 220 220">
+        <circle class="progress-bg" cx="110" cy="110" r="100" fill="none" stroke-width="6"/>
+        <circle class="progress-fill" id="progressFill" cx="110" cy="110" r="100" fill="none"
+          stroke-width="6" stroke-linecap="round"
+          stroke-dasharray="628.32" stroke-dashoffset="0"
+          transform="rotate(-90 110 110)"/>
+      </svg>
+    </div>
+
+    <!-- 番茄计数点 -->
+    <div class="pomodoro-dots" id="pomodoroDots">
+      <span class="dot" data-index="0"></span>
+      <span class="dot" data-index="1"></span>
+      <span class="dot" data-index="2"></span>
+      <span class="dot" data-index="3"></span>
+    </div>
+
+    <!-- 控制按钮 -->
+    <div class="controls">
+      <button class="btn btn-start" id="startBtn">开始</button>
+      <button class="btn btn-pause" id="pauseBtn" disabled>暂停</button>
+      <button class="btn btn-reset" id="resetBtn">重置</button>
+      <button class="btn btn-skip" id="skipBtn">跳过</button>
+    </div>
+
+    <!-- 统计面板 -->
+    <div class="stats-panel" id="statsPanel">
+      <div class="stats-toggle" id="statsToggle">
+        <span>专注统计</span>
+        <span class="stats-arrow" id="statsArrow">&#9654;</span>
+      </div>
+      <div class="stats-content" id="statsContent">
+        <div class="stats-grid">
+          <div class="stat-item">
+            <div class="stat-value" id="todayCount">0</div>
+            <div class="stat-label">今日</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value" id="weekCount">0</div>
+            <div class="stat-label" id="weekLabel">本周</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value" id="monthCount">0</div>
+            <div class="stat-label" id="monthLabel">本月</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value" id="totalCount">0</div>
+            <div class="stat-label">总计</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value stat-streak" id="streakCount">0</div>
+            <div class="stat-label">连续天数</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value" id="totalMinutes">0</div>
+            <div class="stat-label">专注分钟</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/constants.js"></script>
+  <script src="js/timer/TimerEngine.js"></script>
+  <script src="js/timer/TimerUI.js"></script>
+  <script src="js/stats/StatsEngine.js"></script>
+  <script src="js/stats/StatsUI.js"></script>
+  <script src="js/notification/NotificationManager.js"></script>
+  <script src="js/tray/TrayManager.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
